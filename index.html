@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>American Table Guide</title>
+    <meta
+      name="description"
+      content="A beginner-friendly American food and recipes website for international immigrants in the U.S., built from the Eduardo da Graca recipe collection."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero" id="top">
+        <div class="hero-copy panel">
+          <p class="eyebrow">American food, decoded for newcomers</p>
+          <h1>Cook the Dishes Many Americans Grow Up With</h1>
+          <p class="intro">
+            Built from Eduardo da Graca’s recipe notebook, this website helps
+            international immigrants and first-time U.S. home cooks understand
+            what American dishes are, when people serve them, and how to read
+            the old kitchen language inside the original collection.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#recipes">Browse recipes</a>
+            <a class="button button-secondary" href="#guide">
+              Learn kitchen words
+            </a>
+            <a
+              class="button button-secondary"
+              href="./assets/all-american-recipes-source.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Open source PDF
+            </a>
+          </div>
+
+          <ul class="hero-stat-row">
+            <li>
+              <strong id="stat-total">0</strong>
+              <span>recipes</span>
+            </li>
+            <li>
+              <strong id="stat-categories">0</strong>
+              <span>course groups</span>
+            </li>
+            <li>
+              <strong>1925</strong>
+              <span>immigrant story begins</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="story-panel panel">
+          <p class="card-label">Why this cookbook matters</p>
+          <h2>One immigrant chef wrote down the American dishes he had to learn.</h2>
+          <p>
+            Eduardo da Graca arrived in Rhode Island from Cape Verde and later
+            worked as a hotel chef. His notebook captures the foods many people
+            in the U.S. recognized, from muffins and chowder to roast turkey and
+            apple pie.
+          </p>
+          <p>
+            That makes this collection especially helpful for today’s newcomers:
+            it shows American food through the eyes of someone else adapting to a
+            new country.
+          </p>
+
+          <div class="story-points">
+            <article>
+              <strong>Historic recipes</strong>
+              <span>Kept visible and tied back to source pages.</span>
+            </article>
+            <article>
+              <strong>Plain-language notes</strong>
+              <span>Added for grocery shopping and kitchen vocabulary.</span>
+            </article>
+            <article>
+              <strong>Familiar U.S. food moments</strong>
+              <span>Breakfast, holidays, potlucks, comfort food, and desserts.</span>
+            </article>
+          </div>
+        </aside>
+      </header>
+
+      <main>
+        <section class="start-section" id="start-here">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Start here</p>
+              <h2>Pick a path into American cooking</h2>
+            </div>
+            <p class="results-copy">
+              Use these guided groups if you are learning U.S. food culture one
+              recipe at a time.
+            </p>
+          </div>
+
+          <div id="starter-grid" class="starter-grid"></div>
+        </section>
+
+        <section class="guide-section" id="guide">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Kitchen guide</p>
+              <h2>Translate the words you see in old American recipes</h2>
+            </div>
+            <p class="results-copy">
+              Historic U.S. recipes often assume you already know the grocery
+              store, the measurements, and the cooking slang.
+            </p>
+          </div>
+
+          <div class="guide-layout">
+            <article class="guide-intro panel">
+              <h3>How to use this site</h3>
+              <p>
+                The original PDF is short, charming, and sometimes vague. This
+                website keeps the dishes themselves, but adds enough guidance to
+                help a modern cook understand what the recipe is trying to make.
+              </p>
+              <ul class="mini-list">
+                <li>Search by ingredient, dish name, or a word like pie or chowder.</li>
+                <li>Open any recipe card to see ingredients, method, notes, and the original PDF page.</li>
+                <li>Use the glossary and supermarket guide before you shop.</li>
+              </ul>
+            </article>
+
+            <div id="glossary-grid" class="glossary-grid"></div>
+          </div>
+
+          <div class="market-header">
+            <h3>What aisle to check in a U.S. supermarket</h3>
+            <p>
+              Many ingredients in the book are still common today, but stores may
+              label them differently than you expect.
+            </p>
+          </div>
+
+          <div id="market-grid" class="market-grid"></div>
+        </section>
+
+        <section class="moments-section" id="moments">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Food culture</p>
+              <h2>Where these recipes fit in everyday U.S. life</h2>
+            </div>
+            <p class="results-copy">
+              These dishes are not just recipes. They also explain what Americans
+              mean when they talk about comfort food, holiday food, or diner food.
+            </p>
+          </div>
+
+          <div id="moments-grid" class="moments-grid"></div>
+        </section>
+
+        <section class="recipes-section" id="recipes">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Recipe index</p>
+              <h2>Search the cookbook by dish, ingredient, or American food word</h2>
+            </div>
+            <p id="results-copy" class="results-copy"></p>
+          </div>
+
+          <div class="toolbar">
+            <label class="search">
+              <span class="sr-only">Search recipes</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search apple pie, chowder, molasses, bell pepper..."
+              />
+            </label>
+            <div
+              id="category-filters"
+              class="filters"
+              aria-label="Recipe categories"
+            ></div>
+          </div>
+
+          <div id="recipe-grid" class="recipe-grid"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <h3>No recipe matched that search.</h3>
+            <p>
+              Try a broader word like beef, pudding, pie, chowder, turkey, or
+              dressing.
+            </p>
+          </div>
+        </section>
+
+        <section class="source-section" id="source">
+          <article class="panel source-panel">
+            <p class="eyebrow">Source and credit</p>
+            <h2>Built from the original PDF, with newcomer-friendly guidance added.</h2>
+            <p>
+              The recipes come from <em>All American Recipes: A Selection of
+              Eduardo da Graca Recipes</em>, a Rhode Island College Special
+              Collections transcription. This website keeps the historical dish
+              names, points you back to the source pages, and adds context for
+              people learning American cooking in the U.S.
+            </p>
+            <a
+              class="button button-primary"
+              href="./assets/all-american-recipes-source.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Read the source PDF
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="recipe-modal" class="recipe-modal" aria-labelledby="modal-title">
+      <article class="modal-panel panel">
+        <button id="modal-dismiss" class="icon-close" aria-label="Close recipe">
+          ×
+        </button>
+        <p id="modal-category" class="modal-category"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <div class="modal-meta">
+          <span id="modal-page"></span>
+          <span id="modal-style"></span>
+          <a
+            id="modal-source-link"
+            class="source-link"
+            href="./assets/all-american-recipes-source.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Open original PDF page
+          </a>
+        </div>
+
+        <section>
+          <h3>Ingredients</h3>
+          <ul id="modal-ingredients" class="detail-list"></ul>
+        </section>
+
+        <section>
+          <h3>Method</h3>
+          <ol id="modal-steps" class="detail-list detail-list-numbered"></ol>
+        </section>
+
+        <section>
+          <h3>Helpful notes for newcomers</h3>
+          <ul id="modal-notes" class="detail-list"></ul>
+        </section>
+      </article>
+    </dialog>
+
+    <script src="./data/recipes.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
